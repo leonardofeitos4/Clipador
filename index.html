@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clipador IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: criador que mostra a ferramenta funcionando, direto e honesto.
+   IDEA: a mesa de recortes do reel — adesivos de papel com fita sobre papel creme.
+   PICTURE: o próprio reel rodando num celular de papel, ao lado do terminal do clipador.
+   COLOUR and TYPE: creme #F5EFE6, tinta #1B1B1B, laranja #FF5A36, amarelo #FFD23F; Inter 900.
+   LAYOUT: página de venda mobile-first; hero com vídeo, passos, o que vem, preço, dúvidas. */
+:root{color-scheme:light;--bg:#F5EFE6;--ink:#1B1B1B;--mute:#6b6255;--or:#FF5A36;--ye:#FFD23F;--te:#2EC4B6;--pu:#7B61FF;--card:#fffaf2;--line:#e4d9c8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{display:flex;align-items:center;gap:12px;padding:18px 0}
+nav b{font-weight:900;font-size:20px;letter-spacing:-.02em}
+nav a{margin-left:auto;font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;background:var(--ye);padding:10px 16px;border-radius:10px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.hero{display:grid;gap:30px;padding:16px 0 48px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr;padding:30px 0 70px}}
+.stk{display:inline-block;font-weight:900;padding:6px 14px;border-radius:8px;transform:rotate(-2deg);box-shadow:0 5px 0 rgba(0,0,0,.12);position:relative}
+.stk::before{content:"";position:absolute;top:-10px;left:50%;width:54px;height:18px;margin-left:-27px;background:rgba(255,255,255,.6);transform:rotate(3deg)}
+h1{font-size:clamp(38px,6.4vw,62px);line-height:1.02;letter-spacing:-.04em;font-weight:900;margin:18px 0 16px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--or)}
+.lead{font-size:19px;color:#3d372e;margin:0 0 24px;max-width:33em}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;min-height:62px;border-radius:16px;background:var(--or);color:#fff;font-weight:900;font-size:20px;text-decoration:none;box-shadow:0 7px 0 #b83a1d;transition:transform .12s}
+.cta:hover{transform:translateY(2px);box-shadow:0 5px 0 #b83a1d}.cta:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.small{font-size:14px;color:var(--mute);margin-top:12px}
+.phone{justify-self:center;width:min(320px,82vw);aspect-ratio:9/16;background:var(--ink);border-radius:38px;padding:12px;box-shadow:0 14px 0 rgba(0,0,0,.12);transform:rotate(2deg)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block;background:#ddd}
+section{padding:46px 0;border-top:2px dashed var(--line)}
+h2{font-size:clamp(28px,4.4vw,40px);line-height:1.08;letter-spacing:-.03em;font-weight:900;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 26px;max-width:40em}
+.term{background:var(--ink);color:#e9e4da;border-radius:18px;padding:22px;font:500 15px/1.75 'JetBrains Mono',monospace;box-shadow:0 8px 0 rgba(0,0,0,.12);overflow-x:auto}
+.term .g{color:#C8F25A}.term .y{color:var(--ye)}.term .m{color:#9c907e}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:26px}
+.step{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 0 rgba(0,0,0,.06)}
+.step .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ye);font-weight:900;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:19px}.step p{margin:0;color:#4a4339;font-size:16px}
+.feat{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.feat div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.feat b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--te);color:#fff;display:grid;place-items:center;font-size:15px}
+.price{display:grid;gap:22px;align-items:center;background:var(--ink);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);box-shadow:0 10px 0 rgba(0,0,0,.14)}
+@media(min-width:860px){.price{grid-template-columns:1.2fr 1fr}}
+.price ul{margin:0;padding:0;list-style:none}.price li{padding:6px 0;color:#e9e4da}.price li::before{content:"✓  ";color:#C8F25A;font-weight:900}
+.big{font-size:56px;font-weight:900;letter-spacing:-.03em;line-height:1}.big small{font-size:18px;color:#b9b0a2;font-weight:600;letter-spacing:0}
+.price .cta{margin-top:16px}
+.warn{background:#fff3cf;border:2px solid #f0d77a;border-radius:14px;padding:16px 18px;color:#4a3d10}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:2px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--or);font-weight:900;font-size:22px}details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:#4a4339}
+.final{text-align:center}.final .cta{margin:22px auto 0}
+footer{padding:30px 0 60px;text-align:center;color:var(--mute);font-size:14px}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>Clipador IA</b><a href="#comprar">R$ 36,99</a></nav>
+
+<div class="hero">
+  <div>
+    <span class="stk" style="background:var(--ye)">skill para o Claude</span>
+    <h1>Joga a live. Recebe os <em>clipes prontos</em> pra postar.</h1>
+    <p class="lead">O Clipador ouve a live inteira, acha os momentos de grito, risada e susto, corta em vertical com a facecam em cima e o jogo embaixo, e escreve a legenda e o título. Sem abrir editor.</p>
+    <a class="cta" href="#comprar">Quero o Clipador</a>
+    <p class="small">Pagamento único · Pix ou cartão · funciona no Claude e no Claude Code</p>
+  </div>
+  <div class="phone"><video src="demo.mp4" poster="poster.jpg" controls playsinline muted loop preload="metadata"></video></div>
+</div>
+
+<section>
+  <h2>Como funciona</h2>
+  <p class="sub">Você conversa em português. Ele faz as perguntas certas antes de editar e mostra uma prévia do layout.</p>
+  <div class="term" aria-label="Exemplo do clipador rodando">
+<span class="m"># você:</span> clipa essa live (live_gta6.mp4)<br>
+<span class="g">✓</span> analisando 4h12min de áudio…<br>
+<span class="g">✓</span> 14 picos encontrados <span class="m">(gritos, risadas, sustos)</span><br>
+<span class="g">✓</span> facecam localizada no canto inferior esquerdo<br>
+<span class="g">✓</span> legenda transcrita e corrigida<br>
+<span class="y">→</span> 01_ele-nao-esperava-isso.mp4 · 02_a-fuga-mais-insana.mp4 · …
+  </div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>Manda a live</h3><p>O arquivo da live inteira ou um trecho. Pode ser jogo, react, podcast ou bate-papo.</p></div>
+    <div class="step"><span class="n">2</span><h3>Responde 4 perguntas</h3><p>Quantos clipes, duração, tipo de momento e onde vai a legenda.</p></div>
+    <div class="step"><span class="n">3</span><h3>Ele acha os picos</h3><p>Lê o áudio e as miniaturas da live e escolhe os momentos que se entendem sem contexto.</p></div>
+    <div class="step"><span class="n">4</span><h3>Recebe os MP4</h3><p>Clipes 1080×1920 com título, legenda do post e hashtags para cada um.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Tudo que vem nele</h2>
+  <p class="sub">É a mesma skill que eu uso nos cortes do @lfcom.ia.</p>
+  <div class="feat" id="feat"></div>
+</section>
+
+<section id="comprar">
+  <div class="price">
+    <div>
+      <span class="stk" style="background:var(--or);color:#fff">pagamento único</span>
+      <h2 style="color:#fff;margin-top:16px">Clipador IA</h2>
+      <ul>
+        <li>A skill completa (.zip) com os scripts</li>
+        <li>Guia de instalação passo a passo</li>
+        <li>Funciona no Claude (app/site) e no Claude Code</li>
+        <li>Atualizações da skill sem pagar de novo</li>
+        <li>Suporte pelo direct</li>
+      </ul>
+    </div>
+    <div>
+      <div class="big">R$ 36,99 <small>à vista no Pix ou cartão</small></div>
+      <a class="cta" id="buy1" href="#">Comprar agora</a>
+      <p class="small" style="color:#b9b0a2">Depois do pagamento, você recebe o arquivo e o guia.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Antes de comprar</h2>
+  <p class="warn">Clipe só lives que você pode clipar: a sua, a de um streamer que libera clipes ou de um programa de clipagem. Postar clipe sem permissão pode derrubar o vídeo por direitos autorais. O Clipador pergunta isso antes de começar.</p>
+</section>
+
+<section>
+  <h2>Dúvidas</h2>
+  <div id="faq"></div>
+</section>
+
+<section class="final">
+  <h2>Pare de editar. Comece a postar.</h2>
+  <p class="sub" style="margin:0 auto">Enquanto os outros ainda estão assistindo a live de novo, os seus cortes já estão no ar.</p>
+  <a class="cta" id="buy2" href="#">Quero o Clipador · R$ 36,99</a>
+</section>
+
+<footer>Clipador IA · por <a href="https://www.instagram.com/lfcom.ia/">@lfcom.ia</a></footer>
+</div>
+
+<script>
+{
+  const CHECKOUT = 'https://link.infinitepay.io/feitosa-leonardo-fb/VC1D-vjteZtMHUA-36,99';
+  for (const id of ['buy1','buy2']) document.getElementById(id).href = CHECKOUT;
+
+  const feat = [
+    'Acha os picos pelo áudio: grito, risada, reação forte',
+    'Miniaturas da live inteira para escolher pelo que aparece na tela',
+    'Facecam em cima e jogo embaixo, ou fundo desfocado quando não tem câmera',
+    'Legenda animada da fala, transcrita no seu computador (Whisper)',
+    'Corrige nomes do jogo e gírias antes de gravar a legenda',
+    'Título de gancho, no vídeo inteiro ou só no começo',
+    'Legenda amarela, verde, rosa ou branca, em cima, no meio ou embaixo',
+    'Palavrão mantido, com asterisco ou com bip',
+    'Marca d\'água com o seu @',
+    'Live em inglês ou espanhol? Traduz a legenda para português',
+    'Entrega legenda do post e hashtags de cada clipe',
+    'Confere cada clipe antes de entregar'
+  ];
+  document.getElementById('feat').innerHTML = feat.map(f => `<div><b>✓</b><span>${f}</span></div>`).join('');
+
+  const faq = [
+    ['Preciso saber programar?','Não. Você conversa em português com o Claude. O guia mostra onde clicar para instalar.'],
+    ['Funciona em qual Claude?','No Claude (app ou site) com Skills e execução de código ligadas, ou no Claude Code no seu computador (terminal ou VS Code).'],
+    ['Posso mandar só o link da live?','Não. O Claude não baixa vídeo por link: você manda o arquivo. No chat o limite é 500 MB, então uma live longa vai em trechos ou em 720p.'],
+    ['Quanto tempo leva?','A preparação da primeira vez leva 1–2 minutos. Depois, a transcrição leva cerca de 1 minuto a cada 3 minutos de áudio analisado.'],
+    ['Serve para outros jogos e lives?','Sim. GTA, Minecraft, Valorant, react, podcast, bate-papo. Funciona com qualquer live que tenha áudio.'],
+    ['Como recebo?','Logo após o pagamento você recebe o .zip com a skill e o guia de instalação.'],
+    ['Posso revender?','Não. A licença vale para você e para clipes que você faz para clientes.']
+  ];
+  document.getElementById('faq').innerHTML = faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
